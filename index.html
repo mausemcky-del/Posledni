@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тест старта</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #111827;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    #box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 20px;
+    }
+    #btn {
+      background: #f59e0b;
+      color: #000;
+      font-weight: 900;
+      font-size: 20px;
+      padding: 18px 34px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <div id="status">ШАГ 1: Нажми на кнопку или в любое место экрана</div>
+    <div id="btn">СТАРТ</div>
+  </div>
+
+  <script>
+    var count = 0;
+    function hit() {
+      count++;
+      var st = document.getElementById('status');
+      var box = document.getElementById('box');
+      st.textContent = 'РАБОТАЕТ! Нажатий: ' + count;
+      box.style.background = (count % 2 === 1) ? '#065f46' : '#1e3a8a';
+    }
+    document.addEventListener('click', hit);
+    document.addEventListener('touchstart', hit, { passive: true });
+  </script>
+</body>
+</html>
